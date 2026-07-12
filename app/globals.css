@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ink: #05070d;
+  --bg-navy: #0f172a;
+  --accent-volt: #00d4ff;
+  --accent-amber: #ffd400;
+  --accent-indigo: #4f46e5;
+  --text-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--bg-ink);
+  color: #ffffff;
+  font-feature-settings: "ss01" on, "cv01" on;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-volt);
+  color: var(--bg-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-volt);
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-navy/60 backdrop-blur-2xl;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.25em] text-amber;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-[2px] w-6 bg-amber;
+  }
+  .section-pad {
+    @apply px-6 py-24 md:px-12 lg:px-20 lg:py-32;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-volt px-7 py-3.5 font-display text-sm font-semibold text-ink transition-all duration-300 hover:shadow-glow;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-display text-sm font-semibold text-white transition-all duration-300 hover:border-volt hover:text-volt;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-volt via-white to-indigo bg-clip-text text-transparent;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
